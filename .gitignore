@@ -1,0 +1,23 @@
+# Node modules
+node_modules/
+
+# Logs
+*.log
+npm-debug.log*
+
+# SQLite local journal & lock files
+*.db-journal
+*.db-wal
+*.db-shm
+
+# Environment Variables
+.env.local
+
+# OS Files
+.DS_Store
+Thumbs.db
+node_modules/
+.env
+
+*.sqlite
+*.sqlite3

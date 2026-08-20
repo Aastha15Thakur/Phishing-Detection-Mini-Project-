@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Phishing Detection Engine & Security Intelligence</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-container">
+    <!-- Header Navbar -->
+    <header class="navbar">
+      <div class="brand">
+        <div class="brand-icon">🛡️</div>
+        <div>
+          <h1> 🛡️ PhishGuard AI — Threat Detection API <span>AI</span></h1>
+          <p class="subtitle">Multi-Factor Phishing Detection & AI Rationale Engine</p>
+        </div>
+      </div>
+      <div class="nav-links">
+        <button class="nav-btn active" data-tab="scanner">URL Scanner</button>
+        <button class="nav-btn" data-tab="history">Scan History</button>
+        <button class="nav-btn" data-tab="analytics">Platform Stats</button>
+        <button class="nav-btn" data-tab="brands">Monitored Brands</button>
+      </div>
+    </header>
+
+    <!-- Main Content Container -->
+    <main class="content">
+
+      <!-- TAB 1: SCANNER PAGE -->
+      <section id="scanner-tab" class="tab-page active">
+        <!-- Hero Scanner Card -->
+        <div class="card scanner-hero">
+          <h2>🔍 Analyze Website Security & Scam Risk</h2>
+          <p class="hero-desc">Enter any website URL to receive real-time heuristic metrics, brand typosquatting checks, SSL verification, and an AI deep-thinking rationale explaining whether you should trust or avoid the site.</p>
+          
+          <form id="scan-form" class="scan-form">
+            <div class="input-wrapper">
+              <span class="input-icon">🌐</span>
+              <input type="text" id="url-input" placeholder="e.g. http://paypal-security-update-fix.xyz/login.php" required>
+              <button type="submit" id="scan-btn" class="primary-btn">
+                <span class="btn-text">Analyze URL</span>
+                <span class="spinner hidden"></span>
+              </button>
+            </div>
+          </form>
+
+          <!-- Quick Test Presets -->
+          <div class="preset-section">
+            <span class="preset-label">Try Sample URLs:</span>
+            <button class="preset-chip danger" data-url="http://paypal-security-update-fix.xyz/login.php">🚨 Phishing Scam (PayPal Spoof)</button>
+            <button class="preset-chip danger" data-url="http://192.168.1.50/bank-verify/login.html">🚨 Raw IP Scam (Bank Verify)</button>
+            <button class="preset-chip warning" data-url="http://free-crypto-giveaway.top/claim">⚠️ Suspicious TLD (.top)</button>
+            <button class="preset-chip safe" data-url="https://google.com">✅ Legitimate Site (Google)</button>
+          </div>
+        </div>
+
+        <!-- Scanning Progress Indicator -->
+        <div id="scan-progress" class="card progress-card hidden">
+          <div class="progress-header">
+            <div class="pulse-ring"></div>
+            <h3>Running Deep-Thinking Analysis Pipeline...</h3>
+          </div>
+          <div class="steps-grid">
+            <div class="step-item" id="step-1"><span class="step-icon">1</span> Lexical & URL Entropy Check</div>
+            <div class="step-item" id="step-2"><span class="step-icon">2</span> WHOIS & TLD Risk Assessment</div>
+            <div class="step-item" id="step-3"><span class="step-icon">3</span> SSL & Security Header Audit</div>
+            <div class="step-item" id="step-4"><span class="step-icon">4</span> Brand Spoofing Heuristics</div>
+            <div class="step-item" id="step-5"><span class="step-icon">5</span> AI Rationale Synthesis</div>
+          </div>
+        </div>
+
+        <!-- Scan Result Dashboard (Hidden until scan completes) -->
+        <div id="result-dashboard" class="hidden">
+          
+          <!-- Recommendation Banner -->
+          <div id="verdict-banner" class="verdict-banner">
+            <div class="verdict-header">
+              <span id="verdict-badge" class="badge">DANGEROUS</span>
+              <span class="confidence-tag">Confidence: <strong id="confidence-val">96%</strong></span>
+            </div>
+            <h2 id="verdict-title">🚨 DO NOT VISIT THIS WEBSITE!</h2>
+            <p id="recommendation-text" class="recommendation-desc"></p>
+          </div>
+
+          <!-- Metrics Grid -->
+          <div class="grid-2">
+
+            <!-- Risk Score Dial & Breakdown -->
+            <div class="card score-card">
+              <h3>📊 Risk Index Score</h3>
+              <div class="gauge-container">
+                <div class="gauge-circle" id="gauge-circle">
+                  <div class="gauge-inner">
+                    <span id="risk-score-val" class="score-number">88</span>
+                    <span class="score-max">/ 100</span>
+                  </div>
+                </div>
+              </div>
+              
+              <div class="sub-metrics">
+                <div class="sub-metric-row">
+                  <span>Lexical & Typosquatting Risk</span>
+                  <div class="bar-bg"><div id="bar-lexical" class="bar-fill"></div></div>
+                  <strong id="val-lexical">85%</strong>
+                </div>
+                <div class="sub-metric-row">
+                  <span>Domain WHOIS & TLD Risk</span>
+                  <div class="bar-bg"><div id="bar-domain" class="bar-fill"></div></div>
+                  <strong id="val-domain">70%</strong>
+                </div>
+                <div class="sub-metric-row">
+                  <span>SSL & Transport Security Risk</span>
+                  <div class="bar-bg"><div id="bar-ssl" class="bar-fill"></div></div>
+                  <strong id="val-ssl">90%</strong>
+                </div>
+                <div class="sub-metric-row">
+                  <span>Content & Credential Scams</span>
+                  <div class="bar-bg"><div id="bar-content" class="bar-fill"></div></div>
+                  <strong id="val-content">80%</strong>
+                </div>
+              </div>
+            </div>
+
+            <!-- Deep Rationale Card -->
+            <div class="card rationale-card">
+              <h3>🧠 AI Deep-Thinking Reasoning & Rationale</h3>
+              <div id="deep-rationale-content" class="rationale-text"></div>
+            </div>
+
+          </div>
+
+          <!-- Threat Indicators Table -->
+          <div class="card indicators-card">
+            <h3>🚩 Detected Threat Flags & Indicators of Compromise</h3>
+            <div class="table-wrapper">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Rule Code</th>
+                    <th>Severity</th>
+                    <th>Technical Finding & Threat Rationale</th>
+                  </tr>
+                </thead>
+                <tbody id="indicators-tbody">
+                  <!-- Dynamically populated -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Report False Positive / Community Feedback -->
+          <div class="card report-card">
+            <h3>💬 Report Feedback or False Positive</h3>
+            <form id="report-form" class="report-form">
+              <div class="form-row">
+                <select id="report-verdict" required>
+                  <option value="DANGEROUS">I confirm this is a Phishing Scam (Dangerous)</option>
+                  <option value="SUSPICIOUS">This is Suspicious / Unsure</option>
+                  <option value="SAFE">False Positive - Site is Safe</option>
+                </select>
+                <input type="text" id="report-comment" placeholder="Optional comments or evidence...">
+                <button type="submit" class="secondary-btn">Submit Feedback</button>
+              </div>
+            </form>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- TAB 2: SCAN HISTORY PAGE -->
+      <section id="history-tab" class="tab-page">
+        <div class="card">
+          <div class="section-header">
+            <h2>📜 Recent Scan Logs & SQLite Records</h2>
+            <button id="refresh-history-btn" class="secondary-btn small">🔄 Refresh Logs</button>
+          </div>
+          <div class="table-wrapper">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Target URL</th>
+                  <th>Domain</th>
+                  <th>Verdict</th>
+                  <th>Risk Score</th>
+                  <th>Timestamp</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="history-tbody">
+                <tr><td colspan="7" class="loading-td">Loading database history...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 3: PLATFORM ANALYTICS PAGE -->
+      <section id="analytics-tab" class="tab-page">
+        <div class="stats-grid">
+          <div class="card stat-card">
+            <div class="stat-icon">📊</div>
+            <div class="stat-data">
+              <span class="stat-number" id="stat-total">0</span>
+              <span class="stat-label">Total URLs Scanned</span>
+            </div>
+          </div>
+          <div class="card stat-card danger">
+            <div class="stat-icon">🚨</div>
+            <div class="stat-data">
+              <span class="stat-number" id="stat-dangerous">0</span>
+              <span class="stat-label">Dangerous Phishing Scams</span>
+            </div>
+          </div>
+          <div class="card stat-card warning">
+            <div class="stat-icon">⚠️</div>
+            <div class="stat-data">
+              <span class="stat-number" id="stat-suspicious">0</span>
+              <span class="stat-label">Suspicious Sites Flagged</span>
+            </div>
+          </div>
+          <div class="card stat-card safe">
+            <div class="stat-icon">✅</div>
+            <div class="stat-data">
+              <span class="stat-number" id="stat-safe">0</span>
+              <span class="stat-label">Verified Safe Sites</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="card margin-top">
+          <h3>⚡ SQLite Database Architecture Info</h3>
+          <div class="db-info-box">
+            <p><strong>Database Engine:</strong> SQLite 3 (Pure WebAssembly runtime with WAL mode)</p>
+            <p><strong>Database Path:</strong> <code>/phishing_detector.db</code></p>
+            <p><strong>Core Tables:</strong> <code>scans</code>, <code>brand_targets</code>, <code>user_reports</code></p>
+            <p><strong>Detection Pipeline:</strong> Lexical Entropy → WHOIS Domain TLD → SSL Transport Security → Content Credential Harvesting → AI Rationale Generator</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 4: MONITORED BRANDS PAGE -->
+      <section id="brands-tab" class="tab-page">
+        <div class="card">
+          <h2>🎯 Monitored Brand Targets (Typosquatting Defense)</h2>
+          <p class="hero-desc">The engine actively protects users against domain spoofing and typosquatting targeting these high-profile brands.</p>
+          <div id="brands-grid" class="brands-grid">
+            <!-- Dynamically populated -->
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <footer class="footer">
+      <p>PhishGaurd AI System &bull; Powered by Node.js, Express & Embedded SQLite Database</p>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
